@@ -1,5 +1,6 @@
-# Local secret/override configs (never commit live/sandbox API keys)
+# Local secret/override configs (never commit live/sandbox API keys or DB passwords)
 apal_ecommerce/config/paystack.local.php
+apal_ecommerce/config/database.local.php
 .env
 *.env
 
