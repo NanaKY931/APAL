@@ -1,0 +1,9 @@
+# Local secret/override configs (never commit live/sandbox API keys)
+apal_ecommerce/config/paystack.local.php
+.env
+*.env
+
+# Packaged archive & OS files
+*.zip
+.DS_Store
+Thumbs.db

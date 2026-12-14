@@ -1,0 +1,39 @@
+# ============================================================================
+# TASK 1.4 - AI DECLARATION
+# AI Contribution: 65% | Independent Student Contribution: 35% (Total: 100%)
+# AI-Assisted: Apache security directives, MIME sniffing prevention, and file-type
+# access rules to prevent directory listing and exposure of SQL/config files.
+# Independent: CS server subdirectory routing compatibility and deployment rules.
+# ============================================================================
+
+Options -Indexes
+DirectoryIndex index.php
+
+<FilesMatch "\.(sql|env|log|md|bak|ini|sh)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# ----------------------------------------------------------------------------
+# Optional: set these via Apache (mod_env) instead of hardcoding them in
+# config/app.php / config/paystack.php. Uncomment and fill in on a real
+# deployment; on localhost/XAMPP, app.php auto-detects development mode, so
+# none of this is required to run the project.
+# ----------------------------------------------------------------------------
+# <IfModule mod_env.c>
+#     SetEnv APP_ENV production
+#     SetEnv PAYSTACK_PUBLIC_KEY <your_paystack_public_key>
+#     SetEnv PAYSTACK_SECRET_KEY <your_paystack_secret_key>
+# </IfModule>
